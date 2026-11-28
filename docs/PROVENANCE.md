@@ -1,14 +1,14 @@
 # Provenance
 
 This crate reads `.tzf` files for interoperability: getting point clouds out of
-scans made on a scanner its author owns, on platforms the vendor does not
-support. This file records how the format knowledge in `docs/format.md` was
-obtained, so anyone can check it.
+scans made on a real scanner, on platforms the vendor does not support. This
+file records how the format knowledge in `docs/format.md` was obtained, so
+anyone can check it.
 
 ## Method
 
-Every fact the decoder relies on was established from **files produced by our
-own instrument** and checked against independent measurements:
+Every fact the decoder relies on was established from **scan files made on a
+real scanner** and checked against independent measurements:
 
 1. **Controlled scans.** Scans were commanded over the scanner's HTTP
    interface with chosen parameters (scan mode, area-scan angles, color
@@ -45,9 +45,11 @@ clean-room process. The same people who wrote this crate have, separately,
 looked at the vendor's installed software while investigating how the scanner
 connects. To keep that apart:
 
-- Format facts are stated here only with evidence from our own files.
+- Format facts are stated here only with evidence from scan files made on a
+  real scanner.
 - Where an idea about the format first came from that separate investigation,
-  it was treated as a hypothesis and kept only once our own data confirmed it.
+  it was treated as a hypothesis and kept only once data from the scan files
+  confirmed it.
   This applies to one item: trying Snappy for the full-dome payloads. It was
   confirmed by the data (every block declares exactly 1 MiB in Snappy's own
   header and decodes to it, and all 6,281,859 points come out).
